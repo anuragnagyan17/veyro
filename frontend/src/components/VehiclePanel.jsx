@@ -1,6 +1,6 @@
 import React from "react";
 
-const vehiclePanelOpen = (props) => {
+const VehiclePanel = (props) => {
   return (
     <div>
       <h5
@@ -12,7 +12,13 @@ const vehiclePanelOpen = (props) => {
         <i class="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
       </h5>
       <h3 className="font-semibold mb-5 text-2xl">Choose a vehicle</h3>
-      <div className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between">
+      <div
+        onClick={() => {
+          props.setConfirmRidePanel(true);
+          props.setVehiclePanelOpen(false);
+        }}
+        className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
+      >
         <img
           className="h-15"
           src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=851/height=638/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8yYTlmZTg3My0xZjE2LTRjODktYmE0MS0yNzEyMjExMzgwYTkucG5n"
@@ -32,7 +38,13 @@ const vehiclePanelOpen = (props) => {
         </div>
         <h2 className="text-xl font-semibold">$193</h2>
       </div>
-      <div className=" flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between">
+      <div
+        onClick={() => {
+          props.setConfirmRidePanel(true);
+          props.setVehiclePanelOpen(false);
+        }}
+        className=" flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
+      >
         <img
           className="h-15"
           src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=552/height=368/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy9lMDAwNzljZS0yMjYzLTQ2ODMtYmM3OC1iOWUyOGZlYzM1M2QucG5n"
@@ -52,7 +64,13 @@ const vehiclePanelOpen = (props) => {
         </div>
         <h2 className="text-xl font-semibold">$250</h2>
       </div>
-      <div className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between">
+      <div
+        onClick={() => {
+          props.setConfirmRidePanel(true);
+          props.setVehiclePanelOpen(false);
+        }}
+        className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
+      >
         <img
           className="h-15"
           src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=956/height=538/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy85MjAwMTg5YS03MWMwLTRmNmQtYTlkZS0xYjZhODUyMzkwNzkucG5n"
@@ -72,7 +90,13 @@ const vehiclePanelOpen = (props) => {
         </div>
         <h2 className="text-xl font-base">$115</h2>
       </div>
-      <div className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between">
+      <div
+        onClick={() => {
+          props.setConfirmRidePanel(true);
+          props.setVehiclePanelOpen(false);
+        }}
+        className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
+      >
         <img
           className="h-15"
           src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=552/height=0/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy80ZTcxOGQ1Yy1lNDMxLTU5YzUtYWNiNS1hYzQwYzI2YzI0ZGYud2VicA=="
@@ -96,4 +120,4 @@ const vehiclePanelOpen = (props) => {
   );
 };
 
-export default vehiclePanelOpen;
+export default VehiclePanel;
