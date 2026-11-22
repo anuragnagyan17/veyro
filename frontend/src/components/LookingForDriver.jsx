@@ -9,7 +9,7 @@ const LookingForDriver = (props) => {
           props.setVehicleFound(false);
         }}
       >
-        <i class="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
+        <i className="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
       </h5>
       <h3 className="font-semibold text-2xl">Looking For a Driver</h3>
 

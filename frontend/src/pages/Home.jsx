@@ -17,11 +17,13 @@ const Home = () => {
   const vehiclePanelRef = useRef(null);
   const confirmRideRef = useRef(null);
   const vehicleFoundRef = useRef(null);
+  const waitingForDriverRef = useRef(null);
   const panelRef = useRef(null);
   const panelCloseRef = useRef(null);
   const [vehiclePanelOpen, setVehiclePanelOpen] = useState(false);
   const [confirmRidePanel, setConfirmRidePanel] = useState(false);
   const [VehicleFound, setVehicleFound] = useState(false);
+  const [waitingForDriver, setWaitingForDriver] = useState(false);
 
   const submitHandler = (e) => {
     e.preventDefault();
@@ -90,6 +92,18 @@ const Home = () => {
       });
     }
   }, [VehicleFound]);
+
+  useGSAP(() => {
+    if (waitingForDriver) {
+      gsap.to(waitingForDriverRef.current, {
+        transform: "translateY(0)",
+      });
+    } else {
+      gsap.to(waitingForDriverRef.current, {
+        transform: "translateY(100%)",
+      });
+    }
+  }, [waitingForDriver]);
 
   return (
     <div className="h-screen relative overflow-hidden">
@@ -179,8 +193,11 @@ const Home = () => {
       >
         <LookingForDriver setVehicleFound={setVehicleFound} />
       </div>
-      <div className="fixed w-full z-10 bottom-0 px-3 py-6 pt-12   bg-white">
-        <WaittingForDriver />
+      <div
+        ref={waitingForDriverRef}
+        className="fixed w-full z-10 bottom-0 px-3 py-6 pt-12 translate-y-full bg-white"
+      >
+        <WaittingForDriver setWaitingForDriver={setWaitingForDriver} />
       </div>
     </div>
   );
