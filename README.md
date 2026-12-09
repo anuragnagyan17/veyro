@@ -840,3 +840,49 @@ Routing is configured in `frontend/src/App.jsx` wrapped inside `<BrowserRouter>`
   - `error` / `setError`
   - `updateCaptain`
 - **Application Integration:** Nested inside `UserContext` in `frontend/src/main.jsx` to provide global driver state throughout the application.
+
+---
+
+## Frontend UI & Ride-Booking Flow
+
+### User Ride-Booking Pages
+
+#### 1. Home (`Home.jsx`)
+
+- **File:** `frontend/src/pages/Home.jsx`
+- **Route:** `/home` (Protected by `UserProtectWrapper`)
+- **Features:**
+  - Interactive pickup and dropoff location search form.
+  - GSAP-animated slide-up/slide-down panels for location search, vehicle selection, ride confirmation, driver search, and driver arrival.
+
+#### 2. Riding (`Riding.jsx`)
+
+- **File:** `frontend/src/pages/Riding.jsx`
+- **Route:** `/riding`
+- **Features:**
+  - Displays live ride status, map view, driver/vehicle details, destination info, and payment action.
+
+---
+
+### Captain Dashboard Pages
+
+#### Captain Home (`CaptainHome.jsx`)
+
+- **File:** `frontend/src/pages/CaptainHome.jsx`
+- **Route:** `/captain-home` (Protected by `CaptainProtectWrapper`)
+- **Features:**
+  - Displays map view, captain profile/earnings summary (`CaptainDetails`), and incoming ride request popups (`RidePopUp`).
+
+---
+
+### Ride-Booking & Captain Components
+
+| Component | File | Purpose |
+| :--- | :--- | :--- |
+| `LocationSearchPanel` | `frontend/src/components/LocationSearchPanel.jsx` | Displays suggested pickup/dropoff locations and triggers the vehicle selection panel on selection. |
+| `VehiclePanel` | `frontend/src/components/VehiclePanel.jsx` | Lists available vehicle types (`VeyroGO`, `SedanGO`, `MotoGO`, `AutoGO`) with ETA and fare estimates. |
+| `ConfirmRide` | `frontend/src/components/ConfirmRide.jsx` | Shows selected ride summary (pickup, dropoff, fare) and confirms the ride request. |
+| `LookingForDriver` | `frontend/src/components/LookingForDriver.jsx` | Displays a searching-for-driver state with trip details while matching with a nearby captain. |
+| `WaittingForDriver` | `frontend/src/components/WaittingForDriver.jsx` | Displays assigned driver details, vehicle info, and trip summary while waiting for pickup. |
+| `CaptainDetails` | `frontend/src/components/CaptainDetails.jsx` | Shows captain profile, online hours, and earnings stats on the Captain Home dashboard. |
+| `RidePopUp` | `frontend/src/components/RidePopUp.jsx` | Displays incoming ride requests to the captain with options to accept or ignore. |
