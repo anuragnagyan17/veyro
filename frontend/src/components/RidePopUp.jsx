@@ -1,12 +1,12 @@
 import React from "react";
 
-const RidePopUp = () => {
+const RidePopUp = (props) => {
   return (
     <div>
       <h5
         className="p-1 text-center absolute top-0 w-full"
         onClick={() => {
-          props.setConfirmRidePanel(false);
+          props.setShowRidePopup(false);
         }}
       >
         <i className="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
@@ -52,9 +52,7 @@ const RidePopUp = () => {
         <div className="w-full mt-5">
           <button
             onClick={() => {
-              props.setVehicleFound(true);
-              props.setConfirmRidePanel(false);
-              props.setVehiclePanelOpen(false);
+              props.setShowRidePopup(false);
             }}
             className="w-full bg-green-600 text-white font-semibold p-2 rounded-lg"
           >
@@ -62,9 +60,7 @@ const RidePopUp = () => {
           </button>
           <button
             onClick={() => {
-              props.setVehicleFound(true);
-              props.setConfirmRidePanel(false);
-              props.setVehiclePanelOpen(false);
+              props.setShowRidePopup(false);
             }}
             className="w-full bg-gray-300 text-gray-800 mt-3 font-semibold p-2 rounded-lg"
           >
