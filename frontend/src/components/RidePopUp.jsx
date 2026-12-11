@@ -20,7 +20,7 @@ const RidePopUp = (props) => {
             src="https://plus.unsplash.com/premium_photo-1689551670902-19b441a6afde?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
             alt=""
           />
-          <h2 className="text-lg font-medium">Hashi Patel</h2>
+          <h2 className="text-lg font-medium">Harshita Verma</h2>
         </div>
         <h5 className="text-lg font-semibold">2.2 KM away</h5>
       </div>
@@ -49,22 +49,22 @@ const RidePopUp = (props) => {
             </div>
           </div>
         </div>
-        <div className="w-full mt-5">
+        <div className="w-full flex items-center justify-between ">
           <button
             onClick={() => {
               props.setShowRidePopup(false);
             }}
-            className="w-full bg-green-600 text-white font-semibold p-2 rounded-lg"
+            className=" mt-5 bg-gray-300 text-gray-800 mt-3 font-semibold p-3 px-10 rounded-lg"
           >
-            Confirm Ride
+            Decline Ride
           </button>
           <button
             onClick={() => {
-              props.setShowRidePopup(false);
+              props.setConfirmRidePopup(true);
             }}
-            className="w-full bg-gray-300 text-gray-800 mt-3 font-semibold p-2 rounded-lg"
+            className="mt-5 bg-green-600 text-white font-semibold p-3 px-10 rounded-lg"
           >
-            Decline Ride
+            Accept Ride
           </button>
         </div>
       </div>
