@@ -878,7 +878,7 @@ Routing is configured in `frontend/src/App.jsx` wrapped inside `<BrowserRouter>`
 - **File:** `frontend/src/pages/CaptainRiding.jsx`
 - **Route:** `/captain-riding`
 - **Features:**
-  - Displays the active ride view for the captain with map view, trip progress, and ride completion controls.
+  - Displays the active ride view for the captain with map view, trip progress, and a GSAP-animated `FinishRide` panel to complete the ride.
 
 ---
 
@@ -894,3 +894,4 @@ Routing is configured in `frontend/src/App.jsx` wrapped inside `<BrowserRouter>`
 | `CaptainDetails` | `frontend/src/components/CaptainDetails.jsx` | Shows captain profile, online hours, and earnings stats on the Captain Home dashboard. |
 | `RidePopUp` | `frontend/src/components/RidePopUp.jsx` | Displays incoming ride requests to the captain with options to accept or ignore. |
 | `ConfirmRidePopUp` | `frontend/src/components/ConfirmRidePopUp.jsx` | Displays ride confirmation details for the captain to verify and start the ride. |
+| `FinishRide` | `frontend/src/components/FinishRide.jsx` | Displays the ride completion panel on the Captain Riding page to finish an active ride. |

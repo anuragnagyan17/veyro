@@ -2,8 +2,30 @@ import React from "react";
 import veyroLogo from "../assets/Veyro_logo.png";
 import CaptainDetails from "../components/CaptainDetails";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useRef } from "react";
+import FinishRide from "../components/FinishRide";
 
 function CaptainRiding() {
+
+  const [FinishRidePanel, setFinishRidePanel] = useState(false);
+  const finishRidePopupRef = useRef(null);
+
+  useGSAP(() => {
+    if (FinishRidePanel) {
+      gsap.to(finishRidePopupRef.current, {
+        transform: "translateY(0)",
+      });
+    } else {
+      gsap.to(finishRidePopupRef.current, {
+        transform: "translateY(100%)",
+      });
+    }
+  }, [FinishRidePanel]);
+
+
   return (
     <div className="h-screen relative">
       <div className="fixed p-3 top-0 flex items-center justify-between w-screen ">
@@ -22,7 +44,10 @@ function CaptainRiding() {
           alt=""
         />
       </div>
-      <div className="h-1/5 p-6 bg-yellow-400 flex justify-between relative items-center">
+      <div className="h-1/5 p-6 bg-yellow-400 flex justify-between relative items-center"
+      onClick={()=>{
+        setFinishRidePanel(true);
+      }}>
         <h5
           className="p-1 text-center absolute top-0 w-[95%] left-2%"
           onClick={() => {}}
@@ -33,6 +58,14 @@ function CaptainRiding() {
         <button className="bg-green-600 text-white font-semibold p-3 px-10 rounded-lg">
           Complete Ride
         </button>
+      </div>
+      <div
+        ref={finishRidePopupRef}
+        className="fixed w-full z-10 bottom-0 translate-y-full bg-white px-3 py-10 pt-12 rounded-t-3xl"
+      >
+        <FinishRide
+          setFinishRidePanel={setFinishRidePanel}
+        />
       </div>
     </div>
   );

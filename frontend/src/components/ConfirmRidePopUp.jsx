@@ -1,8 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import CaptainRiding from "../pages/CaptainRiding";
+import { useState } from "react";
 
 const ConfirmRidePopUp = (props) => {
+
+  const[otp, setOtp] = useState("");
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+    
+  }
+
+
   return (
     <div>
       <h5
@@ -53,9 +63,14 @@ const ConfirmRidePopUp = (props) => {
           </div>
         </div>
         <div className="w-full mt-5">
-          <Link
+          <form onSubmit={() => props.handleConfirmRide()}>
+            <input type="text"  onChange={(e) => setOtp(e.target.value)} value={otp}
+            className="bg-[#eeeeee] px-13 py-2 text-lg rounded-lg w-full mt-3 placeholder:text-center font-semibold tracking-wider"
+            placeholder='Enter OTP' />
+            
+            <Link
             to="/captain-riding"
-            className="w-full bg-green-600 flex items-center justify-center text-white font-semibold p-2 rounded-lg"
+            className="w-full bg-green-600 mt-5 flex items-center justify-center text-white font-semibold p-2 rounded-lg"
           >
             Confirm Ride
           </Link>
@@ -68,6 +83,7 @@ const ConfirmRidePopUp = (props) => {
           >
             Cancel Ride
           </button>
+          </form>
         </div>
       </div>
     </div>
