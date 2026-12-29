@@ -895,3 +895,35 @@ Routing is configured in `frontend/src/App.jsx` wrapped inside `<BrowserRouter>`
 | `RidePopUp` | `frontend/src/components/RidePopUp.jsx` | Displays incoming ride requests to the captain with options to accept or ignore. |
 | `ConfirmRidePopUp` | `frontend/src/components/ConfirmRidePopUp.jsx` | Displays ride confirmation details for the captain to verify and start the ride. |
 | `FinishRide` | `frontend/src/components/FinishRide.jsx` | Displays the ride completion panel on the Captain Riding page to finish an active ride. |
+
+---
+
+## Maps Endpoints
+
+### Get Address Coordinates
+
+Converts a human-readable address into geographic coordinates (`ltd`, `lng`) using the Google Maps Geocoding API.
+
+- **URL:** `/maps/get-coordinates`
+- **Method:** `GET`
+- **Access / Auth Required:** Authenticated (`Yes` - `authUser` middleware)
+- **Query Parameters:**
+  - `address` (`string`, **Required**): The address to geocode (e.g., `?address=Delhi`).
+- **Headers:**
+  - `Authorization`: `Bearer <token>` (Optional if cookie is present)
+  - `Cookie`: `token=<token>` (Optional if header is present)
+
+#### Responses
+
+- **`200 OK`**:
+  ```json
+  {
+    "coordinates": {
+      "ltd": 28.7040592,
+      "lng": 77.10249019999999
+    }
+  }
+  ```
+- **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
+- **`404 Not Found`**: Coordinates not found for the given address.
+- **`500 Internal Server Error`**: Failed to get coordinates (e.g., Google Maps API error).
