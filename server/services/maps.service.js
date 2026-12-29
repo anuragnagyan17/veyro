@@ -24,3 +24,52 @@ module.exports.getAddressCoordinate = async (address) => {
     throw error;
   }
 };
+
+module.exports.getDistanceTime = async (origin, destination) => {
+  if (!origin || !destination) {
+    throw new Error("Origin and destination are required");
+  }
+
+  const apiKey = process.env.GOOGLE_MAPS_API;
+  const url = "https://routes.googleapis.com/directions/v2:computeRoutes";
+
+  try {
+    const response = await axios.post(
+      url,
+      {
+        origin: { address: origin },
+        destination: { address: destination },
+        travelMode: "DRIVE",
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "X-Goog-Api-Key": apiKey,
+          "X-Goog-FieldMask": "routes.duration,routes.distanceMeters",
+        },
+      },
+    );
+
+    if (response.data.routes && response.data.routes.length > 0) {
+      const route = response.data.routes[0];
+      const distanceMeters = route.distanceMeters;
+      const durationSeconds = parseInt(route.duration.replace("s", ""), 10);
+
+      return {
+        distance: {
+          text: `${(distanceMeters / 1000).toFixed(1)} km`,
+          value: distanceMeters,
+        },
+        duration: {
+          text: `${Math.round(durationSeconds / 60)} mins`,
+          value: durationSeconds,
+        },
+      };
+    } else {
+      throw new Error("No route found between origin and destination");
+    }
+  } catch (error) {
+    console.error("Google Routes API error:", error.response?.data || error.message);
+    throw error;
+  }
+};

@@ -927,3 +927,41 @@ Converts a human-readable address into geographic coordinates (`ltd`, `lng`) usi
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`404 Not Found`**: Coordinates not found for the given address.
 - **`500 Internal Server Error`**: Failed to get coordinates (e.g., Google Maps API error).
+
+---
+
+### Get Distance and Time
+
+Calculates the driving distance and estimated travel time between an origin and destination using the Google Maps Routes API.
+
+- **URL:** `/maps/get-distance-time`
+- **Method:** `GET`
+- **Access / Auth Required:** Authenticated (`Yes` - `authUser` middleware)
+- **Query Parameters:**
+  - `origin` (`string`, **Required**): Starting address or location.
+  - `destination` (`string`, **Required**): Destination address or location.
+- **Headers:**
+  - `Authorization`: `Bearer <token>` (Optional if cookie is present)
+  - `Cookie`: `token=<token>` (Optional if header is present)
+
+#### Responses
+
+- **`200 OK`**:
+  ```json
+  {
+    "distanceTime": {
+      "distance": {
+        "text": "14.2 km",
+        "value": 14200
+      },
+      "duration": {
+        "text": "28 mins",
+        "value": 1680
+      }
+    }
+  }
+  ```
+- **`400 Bad Request`**: Missing or invalid `origin` / `destination` query parameters.
+- **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
+- **`404 Not Found`**: No route found between origin and destination.
+- **`500 Internal Server Error`**: Failed to fetch distance and time (e.g., Google Routes API error).
