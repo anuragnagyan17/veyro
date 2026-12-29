@@ -965,3 +965,25 @@ Calculates the driving distance and estimated travel time between an origin and 
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`404 Not Found`**: No route found between origin and destination.
 - **`500 Internal Server Error`**: Failed to fetch distance and time (e.g., Google Routes API error).
+
+---
+
+### Get Autocomplete Suggestions
+
+Returns location autocomplete suggestions for a partial address or place query using the Google Maps Places API (New).
+
+- **URL:** `/maps/get-suggestions`
+- **Method:** `GET`
+- **Access / Auth Required:** Authenticated (`Yes` - `authUser` middleware)
+- **Query Parameters:**
+  - `input` (`string`, **Required**): Partial address or search text (e.g., `?input=Delhi`).
+- **Headers:**
+  - `Authorization`: `Bearer <token>` (Optional if cookie is present)
+  - `Cookie`: `token=<token>` (Optional if header is present)
+
+#### Responses
+
+- **`200 OK`**: Returns an array of place autocomplete `suggestions`.
+- **`400 Bad Request`**: Missing or invalid `input` query parameter.
+- **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
+- **`500 Internal Server Error`**: Failed to fetch suggestions (e.g., Google Places API error).
