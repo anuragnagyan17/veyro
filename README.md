@@ -987,3 +987,44 @@ Returns location autocomplete suggestions for a partial address or place query u
 - **`400 Bad Request`**: Missing or invalid `input` query parameter.
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`500 Internal Server Error`**: Failed to fetch suggestions (e.g., Google Places API error).
+
+---
+
+## Ride Endpoints
+
+### Create Ride
+
+Creates a new ride request for the authenticated user, calculates distance, duration, and fare for the selected vehicle type (`auto`, `car`, or `motorcycle`), and saves the ride in MongoDB.
+
+- **URL:** `/rides/create`
+- **Method:** `POST`
+- **Access / Auth Required:** Authenticated (`Yes` - `authUser` middleware)
+- **Content-Type:** `application/json`
+- **Headers:**
+  - `Authorization`: `Bearer <token>` (Optional if cookie is present)
+  - `Cookie`: `token=<token>` (Optional if header is present)
+
+#### Request Body
+
+| Field | Type | Required | Description | Validation Rules |
+| :--- | :--- | :--- | :--- | :--- |
+| `pickup` | `string` | **Yes** | Pickup location address | Minimum 3 characters |
+| `destination` | `string` | **Yes** | Dropoff location address | Minimum 3 characters |
+| `vehicleType` | `string` | **Yes** | Type of vehicle | Must be `"auto"`, `"car"`, or `"motorcycle"` |
+
+#### Example Request Body
+
+```json
+{
+  "pickup": "Delhi",
+  "destination": "Noida",
+  "vehicleType": "car"
+}
+```
+
+#### Responses
+
+- **`201 Created`**: Returns the created ride object including `user`, `pickup`, `destination`, `fare`, `distance`, `duration`, and `status` (`"pending"`).
+- **`400 Bad Request`**: Validation error (invalid `pickup`, `destination`, or `vehicleType`).
+- **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
+- **`500 Internal Server Error`**: Failed to create ride.
