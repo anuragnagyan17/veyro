@@ -69,7 +69,37 @@ module.exports.getDistanceTime = async (origin, destination) => {
       throw new Error("No route found between origin and destination");
     }
   } catch (error) {
-    console.error("Google Routes API error:", error.response?.data || error.message);
+    console.error(
+      "Google Routes API error:",
+      error.response?.data || error.message,
+    );
+    throw error;
+  }
+};
+
+module.exports.getAutoCompleteSuggestions = async (input) => {
+  if (!input) {
+    throw new Error("query is required");
+  }
+  const apiKey = process.env.GOOGLE_MAPS_API;
+  const url = "https://places.googleapis.com/v1/places:autocomplete";
+  try {
+    const response = await axios.post(
+      url,
+      { input },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "X-Goog-Api-Key": apiKey,
+        },
+      },
+    );
+    return response.data.suggestions || [];
+  } catch (error) {
+    console.error(
+      "Google Places API error:",
+      error.response?.data || error.message,
+    );
     throw error;
   }
 };

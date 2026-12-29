@@ -19,4 +19,11 @@ router.get(
   mapController.getDistanceTime,
 );
 
+router.get(
+  "/get-seggestions",
+  query("input").isString().isLength({ min: 3 }),
+  authUser,
+  mapController.getAutoCompleteSuggestions,
+);
+
 module.exports = router;
