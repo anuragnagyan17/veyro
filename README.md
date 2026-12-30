@@ -1024,7 +1024,7 @@ Creates a new ride request for the authenticated user, calculates distance, dura
 
 #### Responses
 
-- **`201 Created`**: Returns the created ride object including `user`, `pickup`, `destination`, `fare`, `distance`, `duration`, and `status` (`"pending"`).
+- **`201 Created`**: Returns the created ride object including `user`, `pickup`, `destination`, `fare`, `distance`, `duration`, `otp`, and `status` (`"pending"`).
 - **`400 Bad Request`**: Validation error (invalid `pickup`, `destination`, or `vehicleType`).
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`500 Internal Server Error`**: Failed to create ride.
