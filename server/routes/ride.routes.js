@@ -17,7 +17,7 @@ router.post(
     .withMessage("Invalid Destination Location!"),
   body("vehicleType")
     .isString()
-    .isIn(["auto", "car", "motorcycle"])
+    .isIn(["auto", "car", "bike"])
     .withMessage("Invalid Vehicle Type!"),
   rideController.createRide,
 );

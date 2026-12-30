@@ -1,5 +1,6 @@
 const RideSchema = require("../models/ride.model");
 const mapsService = require("./maps.service");
+const crypto = require("crypto");
 
 async function getFare(pickup, destination) {
   if (!pickup || !destination) {
@@ -11,19 +12,19 @@ async function getFare(pickup, destination) {
   const baseFare = {
     auto: 30,
     car: 50,
-    motorcycle: 20,
+    bike: 20,
   };
 
   const perKmRate = {
     auto: 10,
     car: 15,
-    motorcycle: 8,
+    bike: 8,
   };
 
   const perMinuteRate = {
     auto: 2,
     car: 3,
-    motorcycle: 1.5,
+    bike: 1.5,
   };
 
   const distanceKm = distanceTime.distance.value / 1000;
@@ -40,14 +41,24 @@ async function getFare(pickup, destination) {
         distanceKm * perKmRate.car +
         durationMinutes * perMinuteRate.car,
     ),
-    motorcycle: Math.round(
-      baseFare.motorcycle +
-        distanceKm * perKmRate.motorcycle +
-        durationMinutes * perMinuteRate.motorcycle,
+    bike: Math.round(
+      baseFare.bike +
+        distanceKm * perKmRate.bike +
+        durationMinutes * perMinuteRate.bike,
     ),
   };
 
   return fare;
+}
+
+function getOtp(num) {
+  function generateOtp(num) {
+    const otp = crypto
+      .randomInt(Math.pow(10, num - 1), Math.pow(10, num))
+      .toString();
+    return otp;
+  }
+  return generateOtp(num);
 }
 
 module.exports.createRide = async ({
@@ -71,6 +82,7 @@ module.exports.createRide = async ({
     user,
     pickup,
     destination,
+    otp: getOtp(4),
     fare: fare[vehicleType],
     distance: distanceTime.distance.value,
     duration: distanceTime.duration.value,
