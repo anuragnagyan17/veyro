@@ -20,7 +20,7 @@ router.get(
 );
 
 router.get(
-  "/get-seggestions",
+  "/get-suggestions",
   query("input").isString().isLength({ min: 3 }),
   authUser,
   mapController.getAutoCompleteSuggestions,

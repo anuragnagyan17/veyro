@@ -9,7 +9,7 @@ const WaittingForDriver = (props) => {
           props.setWaitingForDriver(false);
         }}
       >
-        <i class="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
+        <i className="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
       </h5>
       <div className="flex item-center justfy-between">
         <img

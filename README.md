@@ -852,7 +852,7 @@ Routing is configured in `frontend/src/App.jsx` wrapped inside `<BrowserRouter>`
 - **File:** `frontend/src/pages/Home.jsx`
 - **Route:** `/home` (Protected by `UserProtectWrapper`)
 - **Features:**
-  - Interactive pickup and dropoff location search form.
+  - Interactive pickup and dropoff location search form with live Google Places autocomplete suggestions fetched via `axios` from `/maps/get-suggestions` and a **Find Trip** action button.
   - GSAP-animated slide-up/slide-down panels for location search, vehicle selection, ride confirmation, driver search, and driver arrival.
 
 #### 2. Riding (`Riding.jsx`)
@@ -1028,3 +1028,33 @@ Creates a new ride request for the authenticated user, calculates distance, dura
 - **`400 Bad Request`**: Validation error (invalid `pickup`, `destination`, or `vehicleType`).
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`500 Internal Server Error`**: Failed to create ride.
+
+---
+
+### Get Fare
+
+Calculates estimated fares for `auto`, `car`, and `motorcycle`/`bike` between a pickup and destination location.
+
+- **URL:** `/rides/get-fare`
+- **Method:** `GET`
+- **Access / Auth Required:** Authenticated (`Yes` - `authUser` middleware)
+- **Query Parameters:**
+  - `pickup` (`string`, **Required**): Pickup location address (minimum 3 characters).
+  - `destination` (`string`, **Required**): Dropoff location address (minimum 3 characters).
+- **Headers:**
+  - `Authorization`: `Bearer <token>` (Optional if cookie is present)
+  - `Cookie`: `token=<token>` (Optional if header is present)
+
+#### Responses
+
+- **`200 OK`**:
+  ```json
+  {
+    "auto": 145,
+    "car": 220,
+    "bike": 110
+  }
+  ```
+- **`400 Bad Request`**: Validation error (missing or invalid `pickup` / `destination`).
+- **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
+- **`500 Internal Server Error`**: Failed to calculate fare.

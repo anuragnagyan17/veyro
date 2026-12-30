@@ -9,13 +9,14 @@ const VehiclePanel = (props) => {
           props.setVehiclePanelOpen(false);
         }}
       >
-        <i class="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
+        <i className="text-3xl text-gray-400 ri-arrow-down-wide-fill"></i>
       </h5>
       <h3 className="font-semibold mb-5 text-2xl">Choose a vehicle</h3>
       <div
         onClick={() => {
           props.setConfirmRidePanel(true);
           props.setVehiclePanelOpen(false);
+          props.selectVehicle("car");
         }}
         className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
       >
@@ -36,12 +37,13 @@ const VehiclePanel = (props) => {
             Affordable, compact rides
           </p>
         </div>
-        <h2 className="text-xl font-semibold">$193</h2>
+        <h2 className="text-xl font-semibold">₹{props.fare?.car}</h2>
       </div>
       <div
         onClick={() => {
           props.setConfirmRidePanel(true);
           props.setVehiclePanelOpen(false);
+          props.selectVehicle("Sedan");
         }}
         className=" flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
       >
@@ -62,12 +64,13 @@ const VehiclePanel = (props) => {
             Affordable, compact rides
           </p>
         </div>
-        <h2 className="text-xl font-semibold">$250</h2>
+        <h2 className="text-xl font-semibold">₹{props.fare?.car}</h2>
       </div>
       <div
         onClick={() => {
           props.setConfirmRidePanel(true);
           props.setVehiclePanelOpen(false);
+          props.selectVehicle("bike");
         }}
         className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
       >
@@ -88,12 +91,13 @@ const VehiclePanel = (props) => {
             Affordable, compact rides
           </p>
         </div>
-        <h2 className="text-xl font-base">$115</h2>
+        <h2 className="text-xl font-base">₹{props.fare?.bike}</h2>
       </div>
       <div
         onClick={() => {
           props.setConfirmRidePanel(true);
           props.setVehiclePanelOpen(false);
+          props.selectVehicle("auto");
         }}
         className="flex p-3 border-2 mb-2 active:border-black rounded-xl w-full items-center justify-between"
       >
@@ -114,7 +118,7 @@ const VehiclePanel = (props) => {
             Affordable, compact rides
           </p>
         </div>
-        <h2 className="text-xl font-base">$80</h2>
+        <h2 className="text-xl font-base">₹{props.fare?.auto}</h2>
       </div>
     </div>
   );

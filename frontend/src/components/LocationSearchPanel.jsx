@@ -1,32 +1,41 @@
 import React from "react";
 
-const LocationSearchPanel = (props) => {
-  console;
-
-  let locationsData = [
-    "24B, Near kapoor's cafe,MG Road, New Delhi",
-    "20D, Near Sharma's cafe,MG Road, New Delhi",
-    "34F, Near Verma's cafe,MG Road, New Delhi",
-    "44B, Near gupta's cafe,MG Road, New Delhi",
-    "54A, Near verma's cafe,MG Road, New Delhi",
-  ];
+const LocationSearchPanel = ({
+  suggestions = [],
+  setVehiclePanelOpen,
+  setPanelOpen,
+  setPickup,
+  setDestination,
+  activeField,
+}) => {
+  const handleSuggestionClick = (suggestionText) => {
+    if (activeField === "pickup") {
+      setPickup(suggestionText);
+    } else if (activeField === "destination") {
+      setDestination(suggestionText);
+    }
+    // setVehiclePanelOpen(true);
+    // setPanelOpen(false);
+  };
 
   return (
     <div>
-      {locationsData.map(function (elem, idx) {
+      {suggestions.map((elem, idx) => {
+        const text =
+          elem?.placePrediction?.text?.text ||
+          elem?.description ||
+          (typeof elem === "string" ? elem : "");
+
         return (
           <div
-            onClick={() => {
-              props.setVehiclePanelOpen(true);
-              props.setPanalOpen(false);
-            }}
+            onClick={() => handleSuggestionClick(text)}
             key={idx}
-            className="flex item-center justify-start my-2 border-2 border-gray-50 active:border-black p-2 rounded-xl  gap-4"
+            className="flex items-center justify-start my-2 border-2 border-gray-50 active:border-black p-2 rounded-xl gap-4"
           >
             <h3 className="bg-[#eeeeee] h-11 w-14 flex justify-center items-center rounded-full">
               <i className="ri-map-pin-fill text-2xl"></i>
             </h3>
-            <h4 className="text-lg font-medium text-black">{elem}</h4>
+            <h4 className="text-lg font-medium text-black">{text}</h4>
           </div>
         );
       })}
