@@ -1058,3 +1058,21 @@ Calculates estimated fares for `auto`, `car`, and `motorcycle`/`bike` between a 
 - **`400 Bad Request`**: Validation error (missing or invalid `pickup` / `destination`).
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`500 Internal Server Error`**: Failed to calculate fare.
+
+---
+
+## Real-Time Socket.IO Integration
+
+### Server (`server/socket.js`)
+
+- **`initializeSocket(server)`**: Initializes Socket.IO on the HTTP server (called in `server/server.js`) with CORS enabled and handles:
+  - **`join`**: Registers the connected `socket.id` on `userModel` (`userType: "user"`) or `captainModel` (`userType: "captain"`).
+  - **`update-location-captain`**: Validates `{ ltd, lng }` and updates the captain's live location in `captainModel`.
+  - **`disconnect`**: Logs client disconnections.
+- **`sendMessageToSocketId(socketId, messageObject)`**: Emits `messageObject.event` with `messageObject.data` to a specific socket ID.
+
+### Client (`frontend/src/context/SocketContext.jsx`)
+
+- **`SocketProvider`**: Connects to `VITE_BASE_URL` via `socket.io-client` and provides `{ socket, sendMessage, receiveMessage }` through `SocketContext` (wrapped in `frontend/src/main.jsx`).
+- **`Home.jsx`**: Emits `"join"` with `{ userType: "user", userId: user._id }` when the user loads `/home`.
+- **`CaptainHome.jsx`**: Emits `"join"` with `{ userType: "captain", userId: captain._id }` and sends `"update-location-captain"` every 10 seconds using `navigator.geolocation`.
