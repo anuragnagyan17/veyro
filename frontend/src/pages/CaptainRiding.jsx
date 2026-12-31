@@ -1,7 +1,7 @@
 import React from "react";
 import veyroLogo from "../assets/Veyro_logo.png";
 import CaptainDetails from "../components/CaptainDetails";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -12,6 +12,8 @@ function CaptainRiding() {
 
   const [FinishRidePanel, setFinishRidePanel] = useState(false);
   const finishRidePopupRef = useRef(null);
+  const location = useLocation();
+  const rideData = location.state?.ride;
 
   useGSAP(() => {
     if (FinishRidePanel) {
@@ -64,6 +66,7 @@ function CaptainRiding() {
         className="fixed w-full z-10 bottom-0 translate-y-full bg-white px-3 py-10 pt-12 rounded-t-3xl"
       >
         <FinishRide
+          ride={rideData}
           setFinishRidePanel={setFinishRidePanel}
         />
       </div>

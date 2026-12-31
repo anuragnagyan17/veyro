@@ -1,4 +1,5 @@
 import React from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import veyroLogo from "../assets/Veyro_logo.png";
 import CaptainDetails from "../components/CaptainDetails";
@@ -12,10 +13,11 @@ import { useContext } from "react";
 import { CaptainDataContext } from "../context/CaptainContext";
 
 const CaptainHome = () => {
-  const [showRidePopup, setShowRidePopup] = useState(true);
+  const [showRidePopup, setShowRidePopup] = useState(false);
   const [confirmRidePopupPanel, setConfirmRidePopupPanel] = useState(false);
   const ridePopupRef = useRef(null);
   const confirmRidePopupRef = useRef(null);
+  const [rideData, setRideData] = useState(null);
 
   const { socket } = useContext(SocketContext);
   const { captain } = useContext(CaptainDataContext);
@@ -42,8 +44,28 @@ const CaptainHome = () => {
     const locationInterval = setInterval(updateLocation, 10000);
     updateLocation();
 
+    socket.on("new-ride", (data) => {
+      setRideData(data);
+      setShowRidePopup(true);
+    });
+
     return () => clearInterval(locationInterval);
   }, [captain]);
+
+  async function confirmRide() {
+    const response = await axios.post(
+      `${import.meta.env.VITE_BASE_URL}/rides/confirm`,
+      {
+        rideId: rideData._id,
+        captainId: captain._id,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      },
+    );
+  }
 
   useGSAP(() => {
     if (showRidePopup) {
@@ -93,8 +115,10 @@ const CaptainHome = () => {
         className="fixed w-full z-10 bottom-0 translate-y-full bg-white px-3 py-10 pt-12 rounded-t-3xl"
       >
         <RidePopUp
+          ride={rideData}
           setShowRidePopup={setShowRidePopup}
           setConfirmRidePopup={setConfirmRidePopupPanel}
+          confirmRide={confirmRide}
         />
       </div>
       <div
@@ -102,6 +126,7 @@ const CaptainHome = () => {
         className="fixed w-full z-10 bottom-0 h-screen translate-y-full bg-white px-3 py-10 pt-12 rounded-t-3xl"
       >
         <ConfirmRidePopUp
+          ride={rideData}
           setConfirmRidePopup={setConfirmRidePopupPanel}
           setShowRidePopup={setShowRidePopup}
         />

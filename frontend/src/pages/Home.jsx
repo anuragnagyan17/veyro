@@ -13,6 +13,8 @@ import WaittingForDriver from "../components/WaittingForDriver";
 import { SocketContext } from "../context/SocketContext";
 import { useEffect } from "react";
 import { UserDataContext } from "../context/UserContext";
+import { useNavigate } from "react-router-dom";
+import LiveTracking from "../components/LiveTracking";
 
 const Home = () => {
   const [pickupLocation, setPickupLocation] = useState("");
@@ -33,6 +35,9 @@ const Home = () => {
   const [activeField, setActiveField] = useState(null);
   const [estimatedFare, setEstimatedFare] = useState(null);
   const [vehicleType, setVehicleType] = useState(null);
+  const [ride, setRide] = useState(null);
+
+  const navigate = useNavigate();
 
   const { socket } = useContext(SocketContext);
   const { user } = useContext(UserDataContext);
@@ -42,6 +47,31 @@ const Home = () => {
       socket.emit("join", { userType: "user", userId: user._id });
     }
   }, [user]);
+
+  useEffect(() => {
+    const handleRideConfirmed = (confirmedRide) => {
+      setVehicleFound(false);
+      setWaitingForDriver(true);
+      setRide(confirmedRide);
+    };
+
+    socket.on("ride-confirmed", handleRideConfirmed);
+    return () => {
+      socket.off("ride-confirmed", handleRideConfirmed);
+    };
+  }, [socket]);
+
+  useEffect(() => {
+    const handleRideStarted = (startedRide) => {
+      setWaitingForDriver(false);
+      navigate("/riding", { state: { ride: startedRide } });
+    };
+
+    socket.on("ride-started", handleRideStarted);
+    return () => {
+      socket.off("ride-started", handleRideStarted);
+    };
+  }, [socket, navigate]);
 
   const handlePickupChange = async (e) => {
     const value = e.target.value;
@@ -205,8 +235,8 @@ const Home = () => {
     const response = await axios.post(
       `${import.meta.env.VITE_BASE_URL}/rides/create`,
       {
-        pickup,
-        destination,
+        pickup: pickupLocation,
+        destination: dropoffLocation,
         vehicleType,
       },
       {
@@ -225,13 +255,8 @@ const Home = () => {
         src={veyroLogo}
         alt="Veyro Logo"
       />
-      <div className="">
-        {/* image for temporary */}
-        <img
-          className="w-screen h-screen object-cover"
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3deLFwVFkIMTer5GsQ1gB2PuCAe096j-qb0UXdBdJzA&s=10"
-          alt=""
-        />
+      <div className="h-screen w-screen">
+        <LiveTracking />
       </div>
       <div className="absolute flex flex-col justify-end h-screen top-0 w-full ">
         <div className="h-[30%] p-6 bg-white relative">
@@ -321,6 +346,7 @@ const Home = () => {
           fare={estimatedFare}
           vehicleType={vehicleType}
           setConfirmRidePanel={setConfirmRidePanel}
+          setVehiclePanelOpen={setVehiclePanelOpen}
           setVehicleFound={setVehicleFound}
         />
       </div>
@@ -340,7 +366,12 @@ const Home = () => {
         ref={waitingForDriverRef}
         className="fixed w-full z-10 bottom-0 px-3 py-6 pt-12 translate-y-full bg-white overflow-hidden"
       >
-        <WaittingForDriver setWaitingForDriver={setWaitingForDriver} />
+        <WaittingForDriver
+          ride={ride}
+          setVehicleFound={setVehicleFound}
+          setWaitingForDriver={setWaitingForDriver}
+          waitingForDriver={waitingForDriver}
+        />
       </div>
     </div>
   );

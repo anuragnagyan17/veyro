@@ -17,10 +17,18 @@ const RidePopUp = (props) => {
         <div className="flex items-center gap-3 ">
           <img
             className="h-12 w-12 object-cover rounded-full"
-            src="https://plus.unsplash.com/premium_photo-1689551670902-19b441a6afde?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            src={props.ride?.user.profileImage}
             alt=""
           />
-          <h2 className="text-lg font-medium">Harshita Verma</h2>
+          <h2 className="text-lg font-medium capitalize">
+            {(props.ride?.user?.fullname?.firstname ||
+              props.ride?.user?.fullName?.firstName ||
+              "") +
+              " " +
+              (props.ride?.user?.fullname?.lastname ||
+                props.ride?.user?.fullName?.lastName ||
+                "")}
+          </h2>
         </div>
         <h5 className="text-lg font-semibold">2.2 KM away</h5>
       </div>
@@ -30,22 +38,22 @@ const RidePopUp = (props) => {
           <div className="flex items-center gap-5 p-3 border-b-2">
             <i className="text-2xl ri-map-pin-fill"></i>
             <div>
-              <h3 className="text-lg font-medium">562/11-A</h3>
-              <p className="text-gray-600">Kamkaria talab, Bhopal</p>
+              <h3 className="text-lg font-medium">{props.ride?.pickup}</h3>
+              <p className="text-gray-600">{props.ride?.pickupAddress}</p>
             </div>
           </div>
           <div className="flex items-center gap-5 p-3 border-b-2">
             <i className="text-2xl ri-map-pin-add-fill"></i>
             <div>
-              <h3 className="text-lg font-medium">671/32-B</h3>
-              <p className="text-gray-600">Ghutal Talab, Bhopal</p>
+              <h3 className="text-lg font-medium">{props.ride?.destination}</h3>
+              <p className="text-gray-600">{props.ride?.dropoffAddress}</p>
             </div>
           </div>
           <div className="flex items-center gap-5 p-3 ">
             <i className="text-2xl ri-wallet-fill"></i>
             <div>
-              <h3 className="text-lg font-medium">$145.20</h3>
-              <p className="text-gray-600">Cash Payment</p>
+              <h3 className="text-lg font-medium">₹{props.ride?.fare}</h3>
+              <p className="text-gray-600">{props.ride?.paymentMethod}</p>
             </div>
           </div>
         </div>
@@ -61,6 +69,7 @@ const RidePopUp = (props) => {
           <button
             onClick={() => {
               props.setConfirmRidePopup(true);
+              props.confirmRide();
             }}
             className="mt-5 bg-green-600 text-white font-semibold p-3 px-10 rounded-lg"
           >

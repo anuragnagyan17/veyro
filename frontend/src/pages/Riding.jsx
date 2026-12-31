@@ -1,7 +1,18 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useContext } from "react";
+import { SocketContext } from "../context/SocketContext";
 
 const Riding = () => {
+  const location = useLocation();
+  const { ride } = location.state || {};
+  const { socket } = useContext(SocketContext);
+  const navigate = useNavigate();
+
+  socket.on("ride-ended", () => {
+    navigate("/home");
+  });
+
   return (
     <div className="h-screen">
       <Link
@@ -18,18 +29,23 @@ const Riding = () => {
         />
       </div>
       <div className="h-1/2 p-4">
-        <div className="flex item-center justfy-between">
+        <div className="flex items-center justify-between">
           <img
-            className="h-20"
+            className="h-16"
             src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=851/height=638/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8yYTlmZTg3My0xZjE2LTRjODktYmE0MS0yNzEyMjExMzgwYTkucG5n"
             alt=""
           />
-          <div className="text-right flex  flex-col space-y-1 absolute right-5">
-            <h2 className="text-lg font-medium">Anurag</h2>
-            <h4 className="text-xl fornt-semibold -mt-1 -mb-1 ">
-              Appolo-345UPO929
+          <div className="text-right flex flex-col space-y-1">
+            <h2 className="text-lg font-medium capitalize">
+              {ride?.captain?.fullname?.firstname}{" "}
+              {ride?.captain?.fullname?.lastname}
+            </h2>
+            <h4 className="text-xl font-semibold -mt-1 -mb-1 ">
+              {ride?.captain?.vehicle?.plate}
             </h4>
-            <p className="text-sm text-gray-600">Maruti suzuki</p>
+            <p className="text-sm text-gray-600 capitalize">
+              {ride?.captain?.vehicle?.vehicleType}
+            </p>
           </div>
         </div>
 
@@ -39,13 +55,13 @@ const Riding = () => {
               <i className="text-2xl ri-map-pin-add-fill"></i>
               <div>
                 <h3 className="text-lg font-medium">671/32-B</h3>
-                <p className="text-gray-600">Ghutal Talab, Bhopal</p>
+                <p className="text-gray-600">{ride?.destination}</p>
               </div>
             </div>
             <div className="flex items-center gap-5 p-3 ">
               <i className="text-2xl ri-wallet-fill"></i>
               <div>
-                <h3 className="text-lg font-medium">$145.20</h3>
+                <h3 className="text-lg font-medium">₹{ride?.fare}</h3>
                 <p className="text-gray-600">Cash Payment</p>
               </div>
             </div>
