@@ -1,4 +1,5 @@
 const RideSchema = require("../models/ride.model");
+const captainModel = require("../models/captain.model");
 const { sendMessageToSocketId } = require("../socket");
 const mapsService = require("./maps.service");
 const crypto = require("crypto");
@@ -193,6 +194,15 @@ module.exports.endRide = async (rideId, captain) => {
       status: "completed",
     },
   );
+
+  const hoursAdded = Number(((ride.duration || 0) / 3600).toFixed(2));
+  await captainModel.findByIdAndUpdate(captain._id, {
+    $inc: {
+      totalEarnings: ride.fare || 0,
+      totalTrips: 1,
+      hoursOnline: hoursAdded,
+    },
+  });
 
   return ride;
 };

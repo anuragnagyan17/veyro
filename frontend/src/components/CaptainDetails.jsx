@@ -27,7 +27,9 @@ const CaptainDetails = () => {
       <div className="flex items-start justify-evenly mt-5 p-3 bg-gray-100 rounded-xl gap-8">
         <div className="text-center">
           <i className="text-2xl ri-timer-2-line"></i>
-          <h5 className="text-lg font-medium">{captain?.hoursOnline ?? 10.2}</h5>
+          <h5 className="text-lg font-medium">
+            {Number(captain?.hoursOnline ?? 0).toFixed(2)}
+          </h5>
           <p className="text-sm text-gray-600">Hrs Online</p>
         </div>
         <div className="text-center">
@@ -37,7 +39,7 @@ const CaptainDetails = () => {
         </div>
         <div className="text-center">
           <i className="text-2xl ri-booklet-line"></i>
-          <h5 className="text-lg font-medium">{captain?.totalTrips ?? 67}</h5>
+          <h5 className="text-lg font-medium">{captain?.totalTrips ?? 0}</h5>
           <p className="text-sm text-gray-600">Trips</p>
         </div>
       </div>
