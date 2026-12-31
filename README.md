@@ -895,6 +895,7 @@ Routing is configured in `frontend/src/App.jsx` wrapped inside `<BrowserRouter>`
 | `RidePopUp` | `frontend/src/components/RidePopUp.jsx` | Displays incoming ride requests to the captain with options to accept or ignore. |
 | `ConfirmRidePopUp` | `frontend/src/components/ConfirmRidePopUp.jsx` | Displays ride confirmation details for the captain to verify and start the ride. |
 | `FinishRide` | `frontend/src/components/FinishRide.jsx` | Displays the ride completion panel on the Captain Riding page to finish an active ride. |
+| `LiveTracking` | `frontend/src/components/LiveTracking.jsx` | Renders a live Google Map (`@react-google-maps/api`) tracking the user's/captain's current geolocation, updating every 10 seconds. |
 
 ---
 
@@ -1058,6 +1059,42 @@ Calculates estimated fares for `auto`, `car`, and `motorcycle`/`bike` between a 
 - **`400 Bad Request`**: Validation error (missing or invalid `pickup` / `destination`).
 - **`401 Unauthorized`**: Missing, invalid, or blacklisted token.
 - **`500 Internal Server Error`**: Failed to calculate fare.
+
+---
+
+### Confirm Ride (Captain)
+
+Accepts a pending ride as the authenticated captain, updates the ride status to `"accepted"`, and emits `"ride-confirmed"` to the user via Socket.IO.
+
+- **URL:** `/rides/confirm`
+- **Method:** `POST`
+- **Access / Auth Required:** Authenticated (`Yes` - `authCaptain` middleware)
+- **Request Body:** `{ "rideId": "<mongo_id>" }`
+- **Responses:** `200 OK` (returns populated ride), `400 Bad Request`, `401 Unauthorized`, `500 Internal Server Error`
+
+---
+
+### Start Ride (Captain)
+
+Verifies the ride OTP, updates the ride status to `"ongoing"`, and emits `"ride-started"` to the user via Socket.IO.
+
+- **URL:** `/rides/start-ride`
+- **Method:** `GET`
+- **Access / Auth Required:** Authenticated (`Yes` - `authCaptain` middleware)
+- **Query Parameters:** `rideId` (MongoDB ID), `otp` (4-digit string)
+- **Responses:** `200 OK` (returns ride), `400 Bad Request`, `401 Unauthorized`, `500 Internal Server Error`
+
+---
+
+### End Ride (Captain)
+
+Marks an ongoing ride as `"completed"`, increments the captain's `totalEarnings`, `totalTrips`, and `hoursOnline` in MongoDB, and emits `"ride-ended"` to the user via Socket.IO.
+
+- **URL:** `/rides/end-ride`
+- **Method:** `POST`
+- **Access / Auth Required:** Authenticated (`Yes` - `authCaptain` middleware)
+- **Request Body:** `{ "rideId": "<mongo_id>" }`
+- **Responses:** `200 OK` (returns completed ride), `400 Bad Request`, `401 Unauthorized`, `500 Internal Server Error`
 
 ---
 
