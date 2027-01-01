@@ -19,8 +19,9 @@ const App = () => {
   const user = useContext(UserDataContext);
 
   return (
-    <div>
-      <Routes>
+    <div className="min-h-screen bg-gray-900 flex justify-center">
+      <div className="w-full max-w-md min-h-screen bg-white relative overflow-hidden shadow-2xl">
+        <Routes>
         <Route path="/" element={<Start />} />
         <Route path="/login" element={<UserLogin />} />
         <Route path="/riding" element={<Riding />} />
@@ -46,7 +47,8 @@ const App = () => {
           }
         />
         <Route path="/captain/logout" element={<CaptainLogout />} />
-      </Routes>
+        </Routes>
+      </div>
     </div>
   );
 };
