@@ -82,7 +82,7 @@ Create `server/.env` and `frontend/.env` based on the variables referenced in th
 
 ```env
 PORT=8080
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/veyro?retryWrites=true&w=majority
+MONGO_URI=Your_MOngoDB_URI
 JWT_SECRET=your_jwt_secret
 GOOGLE_MAPS_API=your_google_maps_api_key
 ```
@@ -112,39 +112,39 @@ npm run dev
 
 ### User Routes (`/users`)
 
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/users/register` | Register a new user and return JWT + user | No |
-| `POST` | `/users/login` | Authenticate user and return JWT + user | No |
-| `GET` | `/users/profile` | Get authenticated user profile | Yes (`authUser`) |
-| `GET` | `/users/logout` | Clear cookie and blacklist JWT | Yes (`authUser`) |
+| Method | Endpoint          | Description                               | Auth Required    |
+| :----- | :---------------- | :---------------------------------------- | :--------------- |
+| `POST` | `/users/register` | Register a new user and return JWT + user | No               |
+| `POST` | `/users/login`    | Authenticate user and return JWT + user   | No               |
+| `GET`  | `/users/profile`  | Get authenticated user profile            | Yes (`authUser`) |
+| `GET`  | `/users/logout`   | Clear cookie and blacklist JWT            | Yes (`authUser`) |
 
 ### Captain Routes (`/captains`)
 
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/captains/register` | Register a new captain with vehicle details | No |
-| `POST` | `/captains/login` | Authenticate captain and return JWT + captain | No |
-| `GET` | `/captains/profile` | Get authenticated captain profile & stats | Yes (`authCaptain`) |
-| `GET` | `/captains/logout` | Clear cookie and blacklist JWT | Yes (`authCaptain`) |
+| Method | Endpoint             | Description                                   | Auth Required       |
+| :----- | :------------------- | :-------------------------------------------- | :------------------ |
+| `POST` | `/captains/register` | Register a new captain with vehicle details   | No                  |
+| `POST` | `/captains/login`    | Authenticate captain and return JWT + captain | No                  |
+| `GET`  | `/captains/profile`  | Get authenticated captain profile & stats     | Yes (`authCaptain`) |
+| `GET`  | `/captains/logout`   | Clear cookie and blacklist JWT                | Yes (`authCaptain`) |
 
 ### Maps Routes (`/maps`)
 
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/maps/get-coordinates` | Geocode `address` query to `{ ltd, lng }` | Yes (`authUser`) |
-| `GET` | `/maps/get-distance-time` | Get driving distance & duration (`origin`, `destination`) | Yes (`authUser`) |
-| `GET` | `/maps/get-suggestions` | Autocomplete suggestions for `input` query | Yes (`authUser`) |
+| Method | Endpoint                  | Description                                               | Auth Required    |
+| :----- | :------------------------ | :-------------------------------------------------------- | :--------------- |
+| `GET`  | `/maps/get-coordinates`   | Geocode `address` query to `{ ltd, lng }`                 | Yes (`authUser`) |
+| `GET`  | `/maps/get-distance-time` | Get driving distance & duration (`origin`, `destination`) | Yes (`authUser`) |
+| `GET`  | `/maps/get-suggestions`   | Autocomplete suggestions for `input` query                | Yes (`authUser`) |
 
 ### Ride Routes (`/rides`)
 
-| Method | Endpoint | Description | Auth Required |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/rides/create` | Create ride, compute fare/OTP, notify nearby captains | Yes (`authUser`) |
-| `GET` | `/rides/get-fare` | Calculate `auto`, `car`, and `bike` fares | Yes (`authUser`) |
-| `POST` | `/rides/confirm` | Captain accepts ride; emits `ride-confirmed` to user | Yes (`authCaptain`) |
-| `GET` | `/rides/start-ride` | Verify 4-digit OTP; emits `ride-started` to user | Yes (`authCaptain`) |
-| `POST` | `/rides/end-ride` | Complete ride, update captain stats, emit `ride-ended` | Yes (`authCaptain`) |
+| Method | Endpoint            | Description                                            | Auth Required       |
+| :----- | :------------------ | :----------------------------------------------------- | :------------------ |
+| `POST` | `/rides/create`     | Create ride, compute fare/OTP, notify nearby captains  | Yes (`authUser`)    |
+| `GET`  | `/rides/get-fare`   | Calculate `auto`, `car`, and `bike` fares              | Yes (`authUser`)    |
+| `POST` | `/rides/confirm`    | Captain accepts ride; emits `ride-confirmed` to user   | Yes (`authCaptain`) |
+| `GET`  | `/rides/start-ride` | Verify 4-digit OTP; emits `ride-started` to user       | Yes (`authCaptain`) |
+| `POST` | `/rides/end-ride`   | Complete ride, update captain stats, emit `ride-ended` | Yes (`authCaptain`) |
 
 ---
 
