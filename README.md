@@ -83,7 +83,7 @@ Create `server/.env` and `frontend/.env` based on the variables referenced in th
 ```env
 PORT=8080
 MONGO_URI=Your_MOngoDB_URI
-JWT_SECRET=your_jwt_secret
+JWT_SECRET=Your_jwt_secret
 GOOGLE_MAPS_API=your_google_maps_api_key
 ```
 
@@ -194,6 +194,4 @@ veyro/
 ## License & Contact
 
 - **License:** ISC
-- **GitHub:** `[ADD GITHUB LINK]`
-- **LinkedIn:** `[ADD LINKEDIN LINK]`
-- **Email:** `[ADD EMAIL]`
+- **GitHub:** https://github.com/anuragnagyan17/veyro.git
